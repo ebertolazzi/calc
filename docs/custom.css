@@ -1,0 +1,8 @@
+/* Project logo in the header: fixed, reasonable size */
+#projectlogo img {
+  width: 48px;
+  height: 48px;
+  margin: 4px 12px 4px 4px;
+  border: 0;
+}
+#projectlogo { width: 1%; }

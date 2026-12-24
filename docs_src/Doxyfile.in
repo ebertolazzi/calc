@@ -1,0 +1,73 @@
+# Doxygen configuration for calc — completed by CMake (docs_src/CMakeLists.txt).
+# Only the settings that differ from the Doxygen defaults are listed.
+
+PROJECT_NAME           = "Calculator"
+PROJECT_NUMBER         = @PROJECT_VERSION@
+PROJECT_BRIEF          = "@PROJECT_DESCRIPTION@"
+PROJECT_LOGO           = @PROJECT_SOURCE_DIR@/docs_src/images/logo.svg
+PROJECT_ICON           = @PROJECT_SOURCE_DIR@/docs_src/images/logo.svg
+OUTPUT_DIRECTORY       = @CALC_DOCS_OUTPUT_DIR@
+HTML_OUTPUT            = .
+CREATE_SUBDIRS         = NO
+
+INPUT                  = @PROJECT_SOURCE_DIR@/README.md \
+                         @PROJECT_SOURCE_DIR@/docs_src/pages/user_guide.md \
+                         @PROJECT_SOURCE_DIR@/docs_src/pages/syntax.md \
+                         @PROJECT_SOURCE_DIR@/docs_src/pages/building.md \
+                         @PROJECT_SOURCE_DIR@/docs_src/pages/migration.md \
+                         @PROJECT_SOURCE_DIR@/CHANGELOG.md \
+                         @PROJECT_SOURCE_DIR@/include/calc.hh
+USE_MDFILE_AS_MAINPAGE = @PROJECT_SOURCE_DIR@/README.md
+EXAMPLE_PATH           = @PROJECT_SOURCE_DIR@/examples @PROJECT_SOURCE_DIR@/tests/data
+IMAGE_PATH             = @PROJECT_SOURCE_DIR@/docs_src/images
+STRIP_FROM_PATH        = @PROJECT_SOURCE_DIR@/include @PROJECT_SOURCE_DIR@
+FULL_PATH_NAMES        = YES
+INPUT_ENCODING         = UTF-8
+MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 3
+AUTOLINK_SUPPORT       = YES
+
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+HIDE_UNDOC_MEMBERS     = NO
+EXCLUDE_SYMBOLS        = calc::detail calc::detail::* CALC_UNARY CALC_BINARY
+INLINE_INHERITED_MEMB  = NO
+SORT_MEMBER_DOCS       = NO
+JAVADOC_AUTOBRIEF      = YES
+QT_AUTOBRIEF           = YES
+SOURCE_BROWSER         = YES
+STRIP_CODE_COMMENTS    = NO
+ENABLE_PREPROCESSING   = YES
+BUILTIN_STL_SUPPORT    = YES
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+FULL_SIDEBAR           = NO
+DISABLE_INDEX          = NO
+HTML_COLORSTYLE        = TOGGLE
+HTML_DYNAMIC_MENUS     = YES
+HTML_COPY_CLIPBOARD    = YES
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
+TIMESTAMP              = NO
+USE_MATHJAX            = NO
+
+HAVE_DOT               = @DOXYGEN_DOT_FOUND@
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = NO
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = NO
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
+
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = NO
+WARN_AS_ERROR          = NO
+HTML_EXTRA_FILES       = @PROJECT_SOURCE_DIR@/license.txt
+HTML_EXTRA_STYLESHEET  = @PROJECT_SOURCE_DIR@/docs_src/custom.css

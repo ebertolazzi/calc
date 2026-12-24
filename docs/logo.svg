@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Calculator">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="30" rx="15" fill="url(#shine)"/>
+  <g fill="#fff" fill-opacity=".2">
+    <rect x="10" y="10" width="20" height="20" rx="6"/>
+    <rect x="34" y="10" width="20" height="20" rx="6"/>
+    <rect x="10" y="34" width="20" height="20" rx="6"/>
+  </g>
+  <rect x="34" y="34" width="20" height="20" rx="6" fill="#fbbf24"/>
+  <g stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none">
+    <path d="M20 14.5v11M14.5 20h11"/>          <!-- + -->
+    <path d="M38.5 20h11"/>                      <!-- - -->
+    <path d="M16.2 40.2l7.6 7.6M23.8 40.2l-7.6 7.6"/> <!-- x -->
+  </g>
+  <path d="M38.5 41.5h11M38.5 46.5h11" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round"/> <!-- = -->
+</svg>

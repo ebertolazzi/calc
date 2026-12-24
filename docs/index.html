@@ -1,226 +1,233 @@
-
-
-
-<!DOCTYPE html>
-
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calculator &#8212; Calculator v1.0
-</title>
-    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-    <link rel="stylesheet" href="_static/cloud.css" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="_static/table_styling.css" />
-    <link rel="stylesheet" type="text/css" href="_static/collapsible-lists/css/tree_view.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
-    
-    <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/collapsible-lists/js/CollapsibleLists.compressed.js"></script>
-    <script src="_static/collapsible-lists/js/apply-collapsible-lists.js"></script>
-
-    
-    
-     
-        <script src="_static/jquery.cookie.js"></script>
-    
-
-    
-     
-        <script src="_static/cloud.base.js"></script>
-    
-
-    
-     
-        <script src="_static/cloud.js"></script>
-    
-
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Calculator" href="readme.html" /> 
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-  </head><body>
-    <div class="relbar-top">
-        
-    <div class="related" role="navigation" aria-label="related navigation">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="#" title="Table Of Contents"
-             accesskey="C">toc</a> &nbsp; &nbsp;</li>
-        <li class="right" >
-          <a href="readme.html" title="Calculator"
-             accesskey="N">next</a> &nbsp; &nbsp;</li>
-    <li><a href="#">Calculator</a> &#187;</li>
-
-        <li class="nav-item nav-item-this"><a href="">Calculator</a></li> 
-      </ul>
-    </div>
-    </div>
-  
-
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
-  <div class="section" id="calculator">
-<h1>Calculator<a class="headerlink" href="#calculator" title="Permalink to this headline">¶</a>
-</h1>
-<p>An Expression Evaluator Class for run-time evaluation of simple symbolic
-expressions. This is particularly suitable to facilitates the input
-process from free format files.</p>
-<p><strong>Online documentation is available</strong> <a class="reference external" href="https://ebertolazzi.github.io/calc">here</a>.</p>
-<p><strong>Gituh homepage</strong> <a class="reference external" href="https://github.com/ebertolazzi/calc">here</a>.</p>
-<div class="section" id="pdf-manual">
-<h2>PDF Manual<a class="headerlink" href="#pdf-manual" title="Permalink to this headline">¶</a>
-</h2>
-<p>A pdf version of the manual can be downloaded
-<a class="reference external" href="pdf-manual/calc.pdf">from here</a></p>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Calculator: Calculator — a C++20 expression evaluator</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript" src="darkmode_toggle.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">Calculator<span id="projectnumber">&#160;6.0.0</span>
+   </div>
+   <div id="projectbrief">Header-only C++20 run-time evaluator of simple symbolic expressions</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
 </div>
-<div class="section" id="contents">
-<h2>Contents<a class="headerlink" href="#contents" title="Permalink to this headline">¶</a>
-</h2>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1">
-<a class="reference internal" href="readme.html">Calculator</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#usage">Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#parsing-a-string">Parsing a string</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#operators">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#predefined-functions">Predefined Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#defining-new-functions">Defining new functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#symbolic-constants">Symbolic Constants</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#defining-new-variables">Defining new variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#parsing-a-file">Parsing a file</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#a-simple-calculator">A simple calculator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="readme.html#developer">Developer</a></li>
-</ul>
-</li>
-<li class="toctree-l1">
-<a class="reference internal" href="api-cpp/root.html">C++ API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api-cpp/root.html#class-hierarchy">Class Hierarchy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api-cpp/root.html#file-hierarchy">File Hierarchy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api-cpp/root.html#full-api">Full API</a></li>
-</ul>
-</li>
-</ul>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
 </div>
-</div>
-<hr class="docutils">
-<div class="section" id="license">
-<h2>License<a class="headerlink" href="#license" title="Permalink to this headline">¶</a>
-</h2>
-<div class="highlight-none notranslate">
-<div class="highlight"><pre><span></span>Copyright (c) 2020, Enrico Bertolazzi
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-    * Redistributions of source code must retain the above copyright
-      notice, this list of conditions and the following disclaimer.
-    * Redistributions in binary form must reproduce the above copyright
-      notice, this list of conditions and the following disclaimer in
-      the documentation and/or other materials provided with the distribution
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
-LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-POSSIBILITY OF SUCH DAMAGE.
-</pre></div>
-</div>
-</div>
-</div>
-
-
-
-            <div class="clearer"></div>
-          </div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
         </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
-        <div class="sphinxsidebarwrapper">
-        <p class="logo"><a href="#" title="index">
-          <img class="logo" src="_static/99-999775_calculate-the-cost-price-calculate-icon.png" alt="Logo"/>
-        </a></p>
-<div id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" />
-      <input type="submit" value="Go" />
-    </form>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
     </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
 </div>
-<script>$('#searchbox').show(0);</script>
-<div class="sphinx-toc sphinxglobaltoc">
-<h3><a href="#">Table of Contents</a></h3>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="readme.html">Calculator</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api-cpp/root.html">C++ API</a></li>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Calculator — a C++20 expression evaluator </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__r_e_a_d_m_e"></a></p>
+<p><span class="tt"><a class="el" href="classcalc_1_1_calculator.html" title="Run-time evaluator of simple symbolic expressions.">calc::Calculator</a></span> evaluates simple symbolic expressions at run time. It is meant for reading free-format input files, where numbers may be written as formulas, intermediate quantities stored in variables, and comments placed anywhere:</p>
+<div class="fragment"><div class="line"># left state of a shock tube</div>
+<div class="line">gamma = 1.4</div>
+<div class="line">rin   = 1        # density</div>
+<div class="line">pin   = 1        # pressure</div>
+<div class="line">ein   = pin/(gamma-1)</div>
+</div><!-- fragment --><ul>
+<li><b>Single header</b>, no library to link: <span class="tt">#include "<a class="el" href="calc_8hh.html" title="Header-only C++20 expression evaluator (calc::Calculator).">calc.hh</a>"</span>.</li>
+<li><b>C++20</b>: concepts, <span class="tt">std::function</span> callbacks (lambdas welcome), <span class="tt">std::optional</span>, <span class="tt">std::string_view</span>, <span class="tt">std::filesystem</span>, <span class="tt">std::numbers</span>.</li>
+<li>Variables, protected constants, assignment, comparisons and logical operators, lazy <span class="tt">if(cond, a, b)</span>, predefined functions, <b>functions defined in C++ or in the input</b> (<span class="tt">f(x) = x^2 + 1</span>, also recursive), functions with any number of arguments, <b>indexed variables</b> (<span class="tt">K[i+1]</span>, <span class="tt">K@i</span>), comments, multiple statements per line.</li>
+<li>Input files with line continuation (<span class="tt">\</span>), <span class="tt">include "file"</span>, collected diagnostics (<span class="tt"><a href="file:line:col:">file:line:col:</a> error: ...</span>), <span class="tt">require("name")</span> for mandatory parameters, and <span class="tt">save()</span> to write the state back exactly.</li>
+<li>Errors reported with a code, a message and the position, either as a return value or as an exception (<span class="tt"><a class="el" href="classcalc_1_1_error.html" title="Exception thrown by Calculator::eval(), Calculator::set() and Calculator::require().">calc::Error</a></span>).</li>
+<li>Works with <span class="tt">float</span>, <span class="tt">double</span>, <span class="tt">long double</span> or any type modelling <span class="tt"><a class="el" href="conceptcalc_1_1_number.html" title="Requirements on the number type handled by Calculator.">calc::Number</a></span>.</li>
 </ul>
+<p><b>Documentation:</b> <a href="https://ebertolazzi.github.io/calc">https://ebertolazzi.github.io/calc</a> · <b>Repository:</b> <a href="https://github.com/ebertolazzi/calc">https://github.com/ebertolazzi/calc</a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Quick start</h1>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="calc_8hh.html">calc.hh</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <a class="code hl_class" href="classcalc_1_1_calculator.html">calc::Calculator&lt;double&gt;</a> ee;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// exception based interface</span></div>
+<div class="line">  <span class="keywordtype">double</span> x = ee.<a class="code hl_function" href="classcalc_1_1_calculator.html#aa780a4f2a4a94bb82e8e2db0b3088f43">eval</a>(<span class="stringliteral">&quot;a = 1 + sin(pi/6); b = a^2; sqrt(b)&quot;</span>);   <span class="comment">// 1.5</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// classic interface: parse() returns true on ERROR</span></div>
+<div class="line">  <span class="keywordflow">if</span> ( ee.<a class="code hl_function" href="classcalc_1_1_calculator.html#ab04c01184a7c93066806174a2e3ee6d0">parse</a>(<span class="stringliteral">&quot;12 + 23/0&quot;</span>) ) ee.<a class="code hl_function" href="classcalc_1_1_calculator.html#aa42bfb775d42243ff0e838ab6842e89b">report_error</a>(std::cout);</div>
+<div class="line">  <span class="comment">//   division by zero</span></div>
+<div class="line">  <span class="comment">//    : 12 + 23/0</span></div>
+<div class="line">  <span class="comment">//    : -------^</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// variables and functions from C++</span></div>
+<div class="line">  ee.<a class="code hl_function" href="classcalc_1_1_calculator.html#a1b630b0cd184ea6048a53340c7384e34">set</a>(<span class="stringliteral">&quot;rho&quot;</span>, 1.2);</div>
+<div class="line">  ee.<a class="code hl_function" href="classcalc_1_1_calculator.html#aae9e068697d47354a3e406747bd37590">set_binary_fun</a>(<span class="stringliteral">&quot;hyp&quot;</span>, [](<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b) { <span class="keywordflow">return</span> std::hypot(a, b); });</div>
+<div class="line">  std::cout &lt;&lt; ee.<a class="code hl_function" href="classcalc_1_1_calculator.html#aa780a4f2a4a94bb82e8e2db0b3088f43">eval</a>(<span class="stringliteral">&quot;hyp(3, 4) * rho&quot;</span>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;             <span class="comment">// 6</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// read an input file, line by line</span></div>
+<div class="line">  ee.<a class="code hl_function" href="classcalc_1_1_calculator.html#aafa07bbce87d4072f30bfa3aa11b7252">parse_file</a>(<span class="stringliteral">&quot;input.calc&quot;</span>, <span class="comment">/*show_err=*/</span><span class="keyword">true</span>);</div>
+<div class="line">  <span class="keywordflow">if</span> ( <span class="keyword">auto</span> gamma = ee.<a class="code hl_function" href="classcalc_1_1_calculator.html#a55e7f082c9364120ee8fffcdbdbc971b">get</a>(<span class="stringliteral">&quot;gamma&quot;</span>) ) std::cout &lt;&lt; *gamma &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="acalc_8hh_html"><div class="ttname"><a href="calc_8hh.html">calc.hh</a></div><div class="ttdoc">Header-only C++20 expression evaluator (calc::Calculator).</div></div>
+<div class="ttc" id="aclasscalc_1_1_calculator_html"><div class="ttname"><a href="classcalc_1_1_calculator.html">calc::Calculator</a></div><div class="ttdoc">Run-time evaluator of simple symbolic expressions.</div><div class="ttdef"><b>Definition</b> <a href="calc_8hh_source.html#l00338">calc.hh:338</a></div></div>
+<div class="ttc" id="aclasscalc_1_1_calculator_html_a1b630b0cd184ea6048a53340c7384e34"><div class="ttname"><a href="classcalc_1_1_calculator.html#a1b630b0cd184ea6048a53340c7384e34">calc::Calculator::set</a></div><div class="ttdeci">void set(std::string_view name, T val)</div><div class="ttdoc">Set (and create if needed) a variable.</div><div class="ttdef"><b>Definition</b> <a href="calc_8hh_source.html#l01071">calc.hh:1071</a></div></div>
+<div class="ttc" id="aclasscalc_1_1_calculator_html_a55e7f082c9364120ee8fffcdbdbc971b"><div class="ttname"><a href="classcalc_1_1_calculator.html#a55e7f082c9364120ee8fffcdbdbc971b">calc::Calculator::get</a></div><div class="ttdeci">T get(std::string_view name, bool &amp;ok) const</div><div class="ttdoc">Value of a variable.</div><div class="ttdef"><b>Definition</b> <a href="calc_8hh_source.html#l01122">calc.hh:1122</a></div></div>
+<div class="ttc" id="aclasscalc_1_1_calculator_html_aa42bfb775d42243ff0e838ab6842e89b"><div class="ttname"><a href="classcalc_1_1_calculator.html#aa42bfb775d42243ff0e838ab6842e89b">calc::Calculator::report_error</a></div><div class="ttdeci">void report_error(std::ostream &amp;s) const</div><div class="ttdoc">Print a description of the last error, with the offending line and a marker under the offending token...</div><div class="ttdef"><b>Definition</b> <a href="calc_8hh_source.html#l01347">calc.hh:1347</a></div></div>
+<div class="ttc" id="aclasscalc_1_1_calculator_html_aa780a4f2a4a94bb82e8e2db0b3088f43"><div class="ttname"><a href="classcalc_1_1_calculator.html#aa780a4f2a4a94bb82e8e2db0b3088f43">calc::Calculator::eval</a></div><div class="ttdeci">T eval(std::string_view str)</div><div class="ttdoc">Parse and evaluate a string, throwing on error.</div><div class="ttdef"><b>Definition</b> <a href="calc_8hh_source.html#l01167">calc.hh:1167</a></div></div>
+<div class="ttc" id="aclasscalc_1_1_calculator_html_aae9e068697d47354a3e406747bd37590"><div class="ttname"><a href="classcalc_1_1_calculator.html#aae9e068697d47354a3e406747bd37590">calc::Calculator::set_binary_fun</a></div><div class="ttdeci">void set_binary_fun(std::string_view name, F &amp;&amp;f)</div><div class="ttdoc">Add (or replace) a binary function.</div><div class="ttdef"><b>Definition</b> <a href="calc_8hh_source.html#l00672">calc.hh:672</a></div></div>
+<div class="ttc" id="aclasscalc_1_1_calculator_html_aafa07bbce87d4072f30bfa3aa11b7252"><div class="ttname"><a href="classcalc_1_1_calculator.html#aafa07bbce87d4072f30bfa3aa11b7252">calc::Calculator::parse_file</a></div><div class="ttdeci">bool parse_file(std::filesystem::path const &amp;name, bool show_err=false, std::ostream &amp;err_stream=std::cerr)</div><div class="ttdoc">Parse a whole file (see parse_stream()).</div><div class="ttdef"><b>Definition</b> <a href="calc_8hh_source.html#l01320">calc.hh:1320</a></div></div>
+<div class="ttc" id="aclasscalc_1_1_calculator_html_ab04c01184a7c93066806174a2e3ee6d0"><div class="ttname"><a href="classcalc_1_1_calculator.html#ab04c01184a7c93066806174a2e3ee6d0">calc::Calculator::parse</a></div><div class="ttdeci">bool parse(std::string_view str)</div><div class="ttdoc">Parse and evaluate a string.</div><div class="ttdef"><b>Definition</b> <a href="calc_8hh_source.html#l01132">calc.hh:1132</a></div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Building, testing, installing</h1>
+<p>Requirements: a C++20 compiler and standard library (concepts, <span class="tt">&lt;numbers&gt;</span>, <span class="tt">&lt;source_location&gt;</span> for the tests; tested with Apple Clang 21, GCC ≥ 11 and recent Clang/MSVC are expected to work), CMake ≥ 3.21 (≥ 3.25 for presets), optionally Ruby/Rake, Ninja and Doxygen ≥ 1.9.5.</p>
+<div class="fragment"><div class="line">rake                  # configure + build + run the tests (Debug, warnings as errors)</div>
+<div class="line">rake test[sanitize]   # tests under AddressSanitizer + UndefinedBehaviorSanitizer</div>
+<div class="line">rake check            # tests with every preset: debug, release, sanitize</div>
+<div class="line">rake run              # run examples/basic_usage.cc</div>
+<div class="line">rake repl             # interactive calculator</div>
+<div class="line">rake docs             # HTML documentation in docs/</div>
+<div class="line">rake install[/opt/calc]</div>
+</div><!-- fragment --><p>Without Rake:</p>
+<div class="fragment"><div class="line">cmake --preset debug &amp;&amp; cmake --build --preset debug &amp;&amp; ctest --preset debug</div>
+</div><!-- fragment --><p>Use it from another CMake project:</p>
+<div class="fragment"><div class="line">find_package(calc 6 REQUIRED CONFIG)          # after installing, or</div>
+<div class="line">add_subdirectory(external/calc)               # vendored, or</div>
+<div class="line">FetchContent_Declare(calc GIT_REPOSITORY https://github.com/ebertolazzi/calc.git GIT_TAG master)</div>
+<div class="line">FetchContent_MakeAvailable(calc)</div>
+<div class="line"> </div>
+<div class="line">target_link_libraries(my_app PRIVATE calc::calc)</div>
+</div><!-- fragment --><p>Since it is a single header you can also just copy <span class="tt"><a class="el" href="calc_8hh.html" title="Header-only C++20 expression evaluator (calc::Calculator).">include/calc.hh</a></span> into your project.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Documentation</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Page  </th><th class="markdownTableHeadNone">Contents  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="user_guide.html#md_docs__src_2pages_2user__guide" title="docs_src/pages/user_guide.md">User guide</a>  </td><td class="markdownTableBodyNone">tutorial: parsing, variables, functions, files, errors  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="syntax.html#md_docs__src_2pages_2syntax" title="docs_src/pages/syntax.md">Language reference</a>  </td><td class="markdownTableBodyNone">grammar, operators and precedence, numbers, predefined functions  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="building.html#md_docs__src_2pages_2building" title="docs_src/pages/building.md">Build and integration</a>  </td><td class="markdownTableBodyNone">CMake options, presets, Rake tasks, packaging  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="migration.html#md_docs__src_2pages_2migration" title="docs_src/pages/migration.md">Migrating from 5.x</a>  </td><td class="markdownTableBodyNone">what changed in 6.0 and how to update old code  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="changelog.html#md__c_h_a_n_g_e_l_o_g" title="CHANGELOG.md">Changelog</a>  </td><td class="markdownTableBodyNone">release history  </td></tr>
+</table>
+<p>The API reference is generated by Doxygen from the comments in <span class="tt"><a class="el" href="calc_8hh.html" title="Header-only C++20 expression evaluator (calc::Calculator).">include/calc.hh</a></span> (<span class="tt">rake docs</span>).</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Repository layout</h1>
+<div class="fragment"><div class="line">include/calc.hh        the library</div>
+<div class="line">examples/              basic_usage.cc (API tour), calculator.cc (REPL)</div>
+<div class="line">tests/                 unit tests (CTest), sample input file tests/data/road.calc</div>
+<div class="line">docs_src/              documentation sources (Markdown pages, Doxyfile.in)</div>
+<div class="line">docs/                  generated HTML (published with GitHub Pages)</div>
+<div class="line">cmake/                 package configuration template</div>
+<div class="line">CMakeLists.txt, CMakePresets.json, Rakefile</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Author</h1>
+<p>Enrico Bertolazzi — Dipartimento di Ingegneria Industriale, Università degli Studi di Trento · <a href="https://e.bertolazzi.dii.unitn.it">https://e.bertolazzi.dii.unitn.it</a></p>
+<p>Inspired by the <em>Expression Evaluator</em> of Mark Morley (1992). Released under the BSD 2-Clause license, see <a href="license.txt">license.txt</a>. </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
 </div>
-        </div>
-      </div>
-    
-    
-        <div class="sidebar-toggle-group no-js">
-            
-            <button class="sidebar-toggle" id="sidebar-hide" title="Hide the sidebar menu">
-                 «
-                <span class="show-for-small">hide menu</span>
-                
-            </button>
-            <button class="sidebar-toggle" id="sidebar-show" title="Show the sidebar menu">
-                
-                <span class="show-for-small">menu</span>
-                <span class="hide-for-small">sidebar</span>
-                 »
-            </button>
-        </div>
-    
-      <div class="clearer"></div>
-    </div>
-    <div class="relbar-bottom">
-        
-    <div class="related" role="navigation" aria-label="related navigation">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="#" title="Table Of Contents"
-             >toc</a> &nbsp; &nbsp;</li>
-        <li class="right" >
-          <a href="readme.html" title="Calculator"
-             >next</a> &nbsp; &nbsp;</li>
-    <li><a href="#">Calculator</a> &#187;</li>
-
-        <li class="nav-item nav-item-this"><a href="">Calculator</a></li> 
-      </ul>
-    </div>
-    </div>
-
-    <div class="footer" role="contentinfo">
-        &#169; Copyright 2021, Enrico Bertolazzi.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.5.4.
-    </div>
-    <!-- cloud_sptheme 1.4 -->
-  </body>
+</body>
 </html>

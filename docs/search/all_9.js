@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['error_0',['Error',['../classcalc_1_1_error.html',1,'calc::Error'],['../classcalc_1_1_error.html#add548370a4c555d74cc26a9a7c2913eb',1,'calc::Error::Error()']]],
+  ['error_5fcode_1',['error_code',['../classcalc_1_1_calculator.html#a78d51b3ed9d9a680383ee3ec7ff4d273',1,'calc::Calculator']]],
+  ['error_5fmessage_2',['error_message',['../classcalc_1_1_calculator.html#a2a6fb1399178c9a80019ed1a558ff608',1,'calc::Calculator']]],
+  ['error_5fposition_3',['error_position',['../classcalc_1_1_calculator.html#a1fda288b53f07e2e97f4e2a8e33ae9a5',1,'calc::Calculator']]],
+  ['errorcode_4',['ErrorCode',['../namespacecalc.html#a694e3308d057ebbc7ef1ecbf2611ab88',1,'calc']]],
+  ['errors_5',['Errors',['../syntax.html#syn_errors',1,'']]],
+  ['eval_6',['eval',['../classcalc_1_1_calculator.html#aa780a4f2a4a94bb82e8e2db0b3088f43',1,'calc::Calculator::eval()'],['../user_guide.html#ug_eval_exc',1,'Exceptions: &lt;span class=&quot;tt&quot;&gt;eval()&lt;/span&gt;']]],
+  ['evaluating_20strings_7',['Evaluating strings',['../user_guide.html#ug_eval',1,'']]],
+  ['evaluator_8',['evaluator',['../index.html',1,'Calculator — a C++20 expression evaluator'],['../user_guide.html#ug_create',1,'Creating an evaluator']]],
+  ['exceptions_3a_20eval_9',['Exceptions: &lt;span class=&quot;tt&quot;&gt;eval()&lt;/span&gt;',['../user_guide.html#ug_eval_exc',1,'']]],
+  ['exist_10',['exist',['../classcalc_1_1_calculator.html#acfa247ccffa9604ce9f700bee654a3c5',1,'calc::Calculator']]],
+  ['exist_5fbinary_5ffun_11',['exist_binary_fun',['../classcalc_1_1_calculator.html#a21df1201a6668354d26053a13bdae955',1,'calc::Calculator']]],
+  ['exist_5ffunction_12',['exist_function',['../classcalc_1_1_calculator.html#abcfc25e1c79a5a7c80f5ac3332a0b099',1,'calc::Calculator']]],
+  ['exist_5fnary_5ffun_13',['exist_nary_fun',['../classcalc_1_1_calculator.html#a8baf115ab67f6eba0d993e6129668ac4',1,'calc::Calculator']]],
+  ['exist_5funary_5ffun_14',['exist_unary_fun',['../classcalc_1_1_calculator.html#a00caa3f39015adfe6179a63ceece21be',1,'calc::Calculator']]],
+  ['exist_5fuser_5ffun_15',['exist_user_fun',['../classcalc_1_1_calculator.html#a9cd8dc479b697b947fc141d81d84f963',1,'calc::Calculator']]],
+  ['expectedclosebracket_16',['ExpectedCloseBracket',['../namespacecalc.html#a694e3308d057ebbc7ef1ecbf2611ab88a60044df44185374846ddc9c983918da9',1,'calc']]],
+  ['expectedclosepar_17',['ExpectedClosePar',['../namespacecalc.html#a694e3308d057ebbc7ef1ecbf2611ab88a4f45bef604b99e60cd436086d0713f47',1,'calc']]],
+  ['expectedcomma_18',['ExpectedComma',['../namespacecalc.html#a694e3308d057ebbc7ef1ecbf2611ab88a0af34cdd57e0d00e2f06f5d5714e4735',1,'calc']]],
+  ['expectedopenpar_19',['ExpectedOpenPar',['../namespacecalc.html#a694e3308d057ebbc7ef1ecbf2611ab88a3d7d46e028a3884ff7419e3f943cd80c',1,'calc']]],
+  ['expectedseparator_20',['ExpectedSeparator',['../namespacecalc.html#a694e3308d057ebbc7ef1ecbf2611ab88aecc7349fe28d4783c09e6e8dae8578e1',1,'calc']]],
+  ['expression_21',['Conditional expression',['../syntax.html#syn_if',1,'']]],
+  ['expression_20evaluator_22',['Calculator — a C++20 expression evaluator',['../index.html',1,'']]],
+  ['expressions_23',['Several expressions',['../user_guide.html#ug_multi',1,'']]]
+];

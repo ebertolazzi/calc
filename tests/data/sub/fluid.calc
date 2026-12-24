@@ -1,0 +1,3 @@
+# fluid properties
+rho = 1.2      # density
+nu  = 1.5e-5   # kinematic viscosity

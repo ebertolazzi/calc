@@ -1,0 +1,9 @@
+# main input file: exercises the include directive
+include "sub/fluid.calc"      # relative to this file
+L  = 0.1
+U  = 10
+Re = rho*U*L/nu
+include "sub/missing.calc"    # error: file not found
+include "include_main.calc"   # error: recursive include
+include sub/fluid.calc        # error: malformed (no quotes)
+after_cycle = 1
