@@ -147,6 +147,16 @@ TEST( errors, stopping_point_and_partial_effects ) {
   CHECK_EQ( c.variables_map().count( "K" ), std::size_t( 0 ) );
 }
 
+TEST( errors, first_error_wins_over_lookahead ) {
+  Calc c;
+  c.set( "a", 1 );
+  CHECK_CODE( c, "a[1)2e]", ErrorCode::ExpectedCloseBracket );
+  CHECK_EQ( c.error_position(), std::size_t( 3 ) );
+  CHECK_CODE( c, "f(1e) = 2", ErrorCode::UnknownVariable ); // same as the expression f(1e)
+  CHECK_CODE( c, "K[1e] = 2", ErrorCode::InvalidNumber );
+  CHECK_EQ( c.error_position(), std::size_t( 2 ) );
+}
+
 TEST( errors, multiline_positions ) {
   Calc c;
   c.parse( "a = 1\nb = 2\nc = (3" );

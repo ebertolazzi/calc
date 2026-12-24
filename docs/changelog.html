@@ -163,6 +163,12 @@ Fixed</h2>
 <li>Locale dependent number parsing; reduced precision of <span class="tt">pi</span>, <span class="tt">e</span> for <span class="tt">long double</span>.</li>
 <li><span class="tt">get()</span> with an undefined index threw an internal enum.</li>
 <li><span class="tt">parse_file()</span> on a directory reported success with no content; now an error, also for <span class="tt">include</span>.</li>
+<li><span class="tt">init()</span> did not restore a predefined function hidden by a language function.</li>
+<li>For number types without <span class="tt">numeric_limits</span>, indices and <span class="tt">save()</span> used 6 digits (distinct indices could share a name); the text is now checked to read back.</li>
+<li><span class="tt">save()</span> wrote non-finite values of non-standard number types as assignments.</li>
+<li>A <span class="tt"><a class="el" href="classcalc_1_1_error.html" title="Exception thrown by Calculator::eval(), Calculator::set() and Calculator::require().">calc::Error</a></span> thrown by a registered function was reported at position 0.</li>
+<li>A copy of a calculator made during its own evaluation could not be used.</li>
+<li>A lexical error after the first syntax error could be reported in its place.</li>
 <li><span class="tt">atan2</span> documented with swapped arguments; README examples that did not compile.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>

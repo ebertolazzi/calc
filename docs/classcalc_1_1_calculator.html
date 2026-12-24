@@ -786,7 +786,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Build a calculator with the predefined functions and constants. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00461">461</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00467">467</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -811,7 +811,7 @@ template&lt;Number T&gt; </div>
 <p>(Re)install the predefined functions and the constants <span class="tt">pi</span>, <span class="tt">e</span>. </p>
 <p>User defined variables and functions are kept, unless they have the same name of a predefined one. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00894">894</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00901">901</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -843,7 +843,7 @@ template&lt;Number T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd><b><span class="tt">true</span> if an error was found</b>, <span class="tt">false</span> on success (use <span class="tt"><a class="el" href="#aa42bfb775d42243ff0e838ab6842e89b" title="Print a description of the last error, with the offending line and a marker under the offending token...">report_error()</a></span> or <span class="tt"><a class="el" href="#a2a6fb1399178c9a80019ed1a558ff608" title="Message describing the last error (&quot;no error&quot; if none).">error_message()</a></span> for details).</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>A C++ function called during the evaluation must not call <span class="tt"><a class="el" href="#ab04c01184a7c93066806174a2e3ee6d0" title="Parse and evaluate a string.">parse()</a></span>, <span class="tt"><a class="el" href="#aa780a4f2a4a94bb82e8e2db0b3088f43" title="Parse and evaluate a string, throwing on error.">eval()</a></span> or <span class="tt"><a class="el" href="#aafa07bbce87d4072f30bfa3aa11b7252" title="Parse a whole file (see parse_stream()).">parse_file()</a></span> on the same calculator: such a call throws <span class="tt">std::logic_error</span>, reported as <span class="tt"><a class="el" href="namespacecalc.html#a694e3308d057ebbc7ef1ecbf2611ab88a76eb3a02d20e625e018ee24e5d207dc5" title="a function threw an exception or failed">ErrorCode::FunctionError</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01132">1132</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01158">1158</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -887,7 +887,7 @@ template&lt;Number T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01167">1167</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01194">1194</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -935,7 +935,7 @@ template&lt;Number T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the number of errors </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01306">1306</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01333">1333</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -976,7 +976,7 @@ template&lt;Number T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the file could not be opened or contains errors </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01320">1320</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01347">1347</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1007,7 +1007,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Value of the last evaluated expression. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00538">538</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00544">544</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1031,7 +1031,7 @@ template&lt;Number T&gt; </div>
 <p>Print a description of the last error, with the offending line and a marker under the offending token. </p>
 <p>Prints <span class="tt">No error found</span> if the last parse succeeded. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01347">1347</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01374">1374</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1062,7 +1062,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Message describing the last error (<span class="tt">"no error"</span> if none). </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00554">554</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00560">560</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1093,7 +1093,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Code of the last error. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00558">558</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00564">564</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1124,7 +1124,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Offset in the last parsed string of the token that caused the error. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00560">560</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00566">566</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1155,7 +1155,7 @@ template&lt;Number T = double&gt; </div>
 
 <p><span class="tt">true</span> if the last parse succeeded. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00562">562</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00568">568</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1186,7 +1186,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Errors collected by the last <span class="tt"><a class="el" href="#aafa07bbce87d4072f30bfa3aa11b7252" title="Parse a whole file (see parse_stream()).">parse_file()</a></span> or <span class="tt"><a class="el" href="#a0a09ad09ced46981b382e3944549f6ec" title="Parse a stream line by line.">parse_stream()</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00565">565</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00571">571</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1219,7 +1219,7 @@ template&lt;Number T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01071">1071</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01097">1097</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1247,7 +1247,7 @@ template&lt;Number T&gt; </div>
 <p>Define (or redefine) a protected constant. </p>
 <p>Constants cannot be changed by assignments, <span class="tt"><a class="el" href="#a1b630b0cd184ea6048a53340c7384e34" title="Set (and create if needed) a variable.">set()</a></span>, <span class="tt"><a class="el" href="#acd1d287852c3c56ef473bca5c10828f9" title="Remove a variable (constants are not removed).">drop()</a></span> or <span class="tt"><a class="el" href="#a8f51c4d4ba365ee714eb3edc9cf6d787" title="Copy variables from any range of (name, value) pairs (for example the variables_map() of another calc...">variables_merge()</a></span>. <span class="tt">pi</span> and <span class="tt">e</span> are constants. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01081">1081</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01107">1107</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1278,7 +1278,7 @@ template&lt;Number T = double&gt; </div>
 
 <p><span class="tt">true</span> if <span class="tt">name</span> is a protected constant. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00590">590</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00596">596</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1302,7 +1302,7 @@ template&lt;Number T&gt; </div>
 <p>Remove the protection of a constant, which becomes an ordinary variable (for instance <span class="tt"><a class="el" href="#aab8dc1d96ab578775dcf748ec9d48edb" title="Remove the protection of a constant, which becomes an ordinary variable (for instance make_variable(&quot;...">make_variable</a>("e")</span>). </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if <span class="tt">name</span> was a constant </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01089">1089</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01115">1115</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1326,7 +1326,7 @@ template&lt;Number T&gt; </div>
 <p>Remove a variable (constants are not removed). </p>
 <dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the variable existed and was removed </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01098">1098</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01124">1124</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1357,7 +1357,7 @@ template&lt;Number T&gt; </div>
 
 <p><span class="tt">true</span> if <span class="tt">name</span> is a defined variable or constant. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01105">1105</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01131">1131</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1392,7 +1392,7 @@ template&lt;Number T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the value of the variable, or <span class="tt">0</span> if it does not exist </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01122">1122</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01148">1148</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1423,7 +1423,7 @@ template&lt;Number T&gt; </div>
 
 <p>Value of a variable, or <span class="tt">std::nullopt</span> if it does not exist. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01112">1112</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01138">1138</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1458,7 +1458,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Value of a variable, or <span class="tt">fallback</span> if it does not exist. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00620">620</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00626">626</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1495,7 +1495,7 @@ template&lt;Number T = double&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00626">626</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00632">632</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1526,7 +1526,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Read-only access to the variables (constants included). </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00632">632</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00638">638</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1560,7 +1560,7 @@ template&lt;typename R&gt; </div>
 <p>Copy variables from any range of <span class="tt">(name, value)</span> pairs (for example the <span class="tt"><a class="el" href="#a5ca6a47b556343b199d3cce6140ee8eb" title="Read-only access to the variables (constants included).">variables_map()</a></span> of another calculator). </p>
 <p>Existing variables are overwritten, constants are left unchanged. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00640">640</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00646">646</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1605,7 +1605,7 @@ requires std::is_invocable_r_v&lt;T, F, T&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00660">660</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00666">666</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1650,7 +1650,7 @@ requires std::is_invocable_r_v&lt;T, F, T, T&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00672">672</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00678">678</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1707,7 +1707,7 @@ requires std::is_invocable_r_v&lt;T, F, std::span&lt;T const&gt;&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00686">686</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00692">692</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1738,7 +1738,7 @@ template&lt;Number T = double&gt; </div>
 
 <p><span class="tt">true</span> if <span class="tt">name</span> is a unary function. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00693">693</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00699">699</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1769,7 +1769,7 @@ template&lt;Number T = double&gt; </div>
 
 <p><span class="tt">true</span> if <span class="tt">name</span> is a binary function. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00695">695</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00701">701</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1800,7 +1800,7 @@ template&lt;Number T = double&gt; </div>
 
 <p><span class="tt">true</span> if <span class="tt">name</span> is a function with a variable number of arguments. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00697">697</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00703">703</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1831,7 +1831,7 @@ template&lt;Number T = double&gt; </div>
 
 <p><span class="tt">true</span> if <span class="tt">name</span> is a function defined in the input language. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00699">699</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00705">705</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1862,7 +1862,7 @@ template&lt;Number T = double&gt; </div>
 
 <p><span class="tt">true</span> if <span class="tt">name</span> is a function of any kind (or the special form <span class="tt">if</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00701">701</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00707">707</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1893,7 +1893,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Remove a function defined in the input language. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00706">706</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00712">712</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1924,7 +1924,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Read-only access to the unary functions. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00714">714</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00720">720</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1955,7 +1955,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Read-only access to the binary functions. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00716">716</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00722">722</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -1986,7 +1986,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Read-only access to the functions with a variable number of arguments. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00718">718</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00724">724</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -2017,7 +2017,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Read-only access to the functions defined in the input language. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00720">720</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00726">726</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -2040,7 +2040,7 @@ template&lt;Number T&gt; </div>
 
 <p>Print the functions, constants and variables currently defined. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01364">1364</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01391">1391</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -2064,7 +2064,7 @@ template&lt;Number T&gt; </div>
 <p>Write variables and language-defined functions in a format that <span class="tt"><a class="el" href="#aafa07bbce87d4072f30bfa3aa11b7252" title="Parse a whole file (see parse_stream()).">parse_file()</a></span> reads back exactly. </p>
 <p>Constants are not written. Variables whose name is not a plain identifier (e.g. <span class="tt">K-1</span> from an indexed name) or whose value is not finite are written as comments. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01387">1387</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l01414">1414</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -2095,7 +2095,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Same as <span class="tt"><a class="el" href="#aa573ff41b49af59edbafd489f87e5ecb" title="Write variables and language-defined functions in a format that parse_file() reads back exactly.">save</a>(std::ostream&amp;)</span> on a file; returns <span class="tt">false</span> on I/O error. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00749">749</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00755">755</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>
@@ -2131,7 +2131,7 @@ template&lt;Number T = double&gt; </div>
 
 <p>Same as <span class="tt"><a class="el" href="#aeef73f987060667c4cbf36e6e54d117b" title="Print the functions, constants and variables currently defined.">print()</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00733">733</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
+<p class="definition">Definition at line <a class="el" href="calc_8hh_source.html#l00739">739</a> of file <a class="el" href="calc_8hh_source.html">calc.hh</a>.</p>
 
 </div>
 </div>

@@ -3,7 +3,9 @@
 
 #include "check.hh"
 
+#include <cmath>
 #include <map>
+#include <memory>
 #include <numbers>
 #include <span>
 #include <stdexcept>
@@ -648,4 +650,41 @@ TEST( api, legacy_namespaces ) {
   static_assert( std::is_same_v<calc_defs::Calculator<>, calc::Calculator<double>> );
   CHECK( !a.parse( "1+1" ) && a.get_value() == 2 );
   CHECK_EQ( b.eval( "2*3" ), 6.0 );
+}
+
+/*--------------------------------------------------------------------------*/
+
+TEST( api, init_restores_predefined_over_language_functions ) {
+  Calc c;
+  c.parse( "sin(x) = 2*x; atan2(a, b) = 0; max(a, b) = 0; mine(x) = x" );
+  c.init();
+  CHECK_EQ( c.eval( "sin(1)" ), std::sin( 1.0 ) );
+  CHECK_EQ( c.eval( "atan2(1, 1)" ), std::atan2( 1.0, 1.0 ) );
+  CHECK_EQ( c.eval( "max(1, 2)" ), 2.0 );
+  CHECK( !c.exist_user_fun( "sin" ) && !c.exist_user_fun( "atan2" ) && !c.exist_user_fun( "max" ) );
+  CHECK( c.exist_user_fun( "mine" ) ); // other language functions are kept
+}
+
+TEST( api, callback_errors_reported_at_the_call ) {
+  Calc c;
+  c.set_unary_fun( "g", [&c]( double x ) { return x * c.require( "k" ); } );
+  CHECK_CODE( c, "y = 1 + g(2)", ErrorCode::UnknownVariable );
+  CHECK_EQ( c.error_position(), std::size_t( 8 ) );
+  c.set_unary_fun( "setpi", [&c]( double x ) { c.set( "pi", x ); return x; } );
+  CHECK_CODE( c, "1 + setpi(2)", ErrorCode::AssignToConstant );
+  CHECK_EQ( c.error_position(), std::size_t( 4 ) );
+}
+
+TEST( api, copy_made_during_evaluation_is_usable ) {
+  Calc                  c;
+  std::unique_ptr<Calc> snap;
+  c.set( "v", 3 );
+  c.set_unary_fun( "snapshot", [&]( double x ) { snap = std::make_unique<Calc>( c ); return x; } );
+  CHECK_EQ( c.eval( "snapshot(1)" ), 1.0 );
+  CHECK( snap != nullptr );
+  CHECK_EQ( snap->eval( "v * 2" ), 6.0 ); // the copy is not marked busy
+  Calc assigned;
+  c.set_unary_fun( "assign", [&]( double x ) { assigned = c; return x; } );
+  CHECK_EQ( c.eval( "assign(1)" ), 1.0 );
+  CHECK_EQ( assigned.eval( "v + 1" ), 4.0 );
 }

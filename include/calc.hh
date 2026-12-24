@@ -446,7 +446,13 @@ namespace calc {
     // recursion depth, skip (non evaluating) mode, re-entrancy guard
     std::size_t m_depth{ 0 };
     std::size_t m_skip{ 0 };
-    bool        m_busy{ false };
+    // true while parse() runs; a copy of a busy calculator is not busy
+    struct BusyFlag {
+      bool value{ false };
+      BusyFlag() = default;
+      BusyFlag( BusyFlag const & ) noexcept {}
+      BusyFlag & operator=( BusyFlag const & ) noexcept { return *this; }
+    } m_busy;
 
     // tokenizer state
     std::string m_input;
@@ -879,8 +885,9 @@ namespace calc {
     T invoke_checked( std::string const & name, std::size_t pos, F f, Args const &... args ) {
       try {
         return f( args... );
-      } catch ( Error const & ) {
-        throw;
+      } catch ( Error const & e ) {
+        // e.g. require() inside the callback: keep the error, report it at the call
+        throw Error( e.code(), e.token(), pos, e.detail() );
       } catch ( std::exception const & e ) {
         throw Error( ErrorCode::FunctionError, name, pos, e.what() );
       }
@@ -895,14 +902,15 @@ namespace calc {
     m_last_evaluated = T( 0 );
 
     // same definitions as the historical version
-    m_unary_fun.insert_or_assign( "abs", []( T x ) -> T { return x > T( 0 ) ? x : T( -x ); } );
-    m_unary_fun.insert_or_assign( "pos", []( T x ) -> T { return x > T( 0 ) ? x : T( 0 ); } );
-    m_unary_fun.insert_or_assign( "neg", []( T x ) -> T { return x > T( 0 ) ? T( 0 ) : x; } );
+    // set_*_fun also removes a language function with the same name and arity
+    set_unary_fun( "abs", []( T x ) -> T { return x > T( 0 ) ? x : T( -x ); } );
+    set_unary_fun( "pos", []( T x ) -> T { return x > T( 0 ) ? x : T( 0 ); } );
+    set_unary_fun( "neg", []( T x ) -> T { return x > T( 0 ) ? T( 0 ) : x; } );
 
 #define CALC_UNARY( NAME ) \
-  m_unary_fun.insert_or_assign( #NAME, []( T x ) -> T { using std::NAME; return NAME( x ); } )
+  set_unary_fun( #NAME, []( T x ) -> T { using std::NAME; return NAME( x ); } )
 #define CALC_BINARY( NAME ) \
-  m_binary_fun.insert_or_assign( #NAME, []( T x, T y ) -> T { using std::NAME; return NAME( x, y ); } )
+  set_binary_fun( #NAME, []( T x, T y ) -> T { using std::NAME; return NAME( x, y ); } )
 
     CALC_UNARY( cos );
     CALC_UNARY( sin );
@@ -940,8 +948,8 @@ namespace calc {
 #undef CALC_UNARY
 #undef CALC_BINARY
 
-    m_binary_fun.insert_or_assign( "max", []( T a, T b ) -> T { return a > b ? a : b; } );
-    m_binary_fun.insert_or_assign( "min", []( T a, T b ) -> T { return a < b ? a : b; } );
+    set_binary_fun( "max", []( T a, T b ) -> T { return a > b ? a : b; } );
+    set_binary_fun( "min", []( T a, T b ) -> T { return a < b ? a : b; } );
 
     // functions with a variable number of arguments
     set_nary_fun( "max", []( std::span<T const> v ) -> T {
@@ -1007,18 +1015,36 @@ namespace calc {
   template <Number T>
   std::string
   Calculator<T>::format_exact( T v ) {
+    // infinities and NaN have no exact text to look for (inf - inf, NaN - NaN are NaN)
+    auto const reads_back = [v]( std::string const & s ) {
+      if ( !( ( v - v ) == T( 0 ) ) ) return true;
+      auto const r{ to_number( s ) };
+      return r.has_value() && *r == v;
+    };
     if constexpr ( std::floating_point<T> && requires( char * p, T x ) { std::to_chars( p, p, x ); } ) {
-      char buf[64];
+      // some libraries implement to_chars(long double) through double: check
+      char buf[128];
       auto const [ptr, ec] = std::to_chars( buf, buf + sizeof( buf ), v );
-      if ( ec == std::errc{} ) return std::string( buf, ptr );
+      if ( ec == std::errc{} ) {
+        std::string s( buf, ptr );
+        if ( reads_back( s ) ) return s;
+      }
     }
-    std::ostringstream os;
-    os.imbue( std::locale::classic() );
+    std::streamsize precision{ 6 }; // the stream default
     if constexpr ( std::numeric_limits<T>::is_specialized ) {
-      if ( std::numeric_limits<T>::max_digits10 > 0 ) os.precision( std::numeric_limits<T>::max_digits10 );
+      if ( std::numeric_limits<T>::max_digits10 > 0 ) precision = std::numeric_limits<T>::max_digits10;
     }
-    os << v;
-    return os.str();
+    std::string s;
+    for ( ;; ++precision ) {
+      std::ostringstream os;
+      os.imbue( std::locale::classic() );
+      os.precision( precision );
+      os << v;
+      s = os.str();
+      // more digits than any binary format needs: give up and keep the last text
+      if ( reads_back( s ) || precision >= 120 ) break;
+    }
+    return s;
   }
 
   // Text used to build the name of an indexed variable `base@index` or `base[index]`.
@@ -1130,14 +1156,15 @@ namespace calc {
   template <Number T>
   bool
   Calculator<T>::parse( std::string_view str ) {
-    if ( m_busy ) throw std::logic_error( "calc::Calculator: parse() called during an evaluation of the same object" );
+    if ( m_busy.value ) throw std::logic_error( "calc::Calculator: parse() called during an evaluation of the same object" );
     struct BusyGuard {
       bool & flag;
       explicit BusyGuard( bool & f ) : flag( f ) { flag = true; }
       ~BusyGuard() { flag = false; }
-    } const busy{ m_busy };
+    } const busy{ m_busy.value };
     m_depth = 0;
     m_skip  = 0;
+    m_frames.clear();
     m_input.assign( str );
     m_pos         = 0;
     m_token_start = 0;
@@ -1309,7 +1336,7 @@ namespace calc {
     std::ostream &   err_stream,
     std::string_view source_name
   ) {
-    if ( m_busy ) throw std::logic_error( "calc::Calculator: parse_stream() called during an evaluation of the same object" );
+    if ( m_busy.value ) throw std::logic_error( "calc::Calculator: parse_stream() called during an evaluation of the same object" );
     m_diagnostics.clear();
     std::vector<std::filesystem::path> stack;
     return parse_lines( in, show_err, err_stream, std::string( source_name ), stack );
@@ -1322,7 +1349,7 @@ namespace calc {
     bool const                    show_err,
     std::ostream &                err_stream
   ) {
-    if ( m_busy ) throw std::logic_error( "calc::Calculator: parse_file() called during an evaluation of the same object" );
+    if ( m_busy.value ) throw std::logic_error( "calc::Calculator: parse_file() called during an evaluation of the same object" );
     m_diagnostics.clear();
     std::ifstream   stream( name );
     std::error_code dir_ec;
@@ -1388,8 +1415,9 @@ namespace calc {
     os << "# variables and functions saved by calc " << version << '\n';
     for ( auto const & [name, v] : m_variables ) {
       if ( m_constants.contains( name ) ) continue;
-      bool finite{ true };
+      bool finite;
       if constexpr ( std::floating_point<T> ) finite = std::isfinite( v );
+      else finite = ( v - v ) == T( 0 );
       // `pi` and `e` are constants in a new calculator: assigning them would fail
       bool const predefined{ name == "pi" || name == "e" };
       bool const ok{ finite && detail::is_plain_identifier( name ) && !predefined };
@@ -1413,42 +1441,48 @@ namespace calc {
     if ( m_token != Token::Variable ) return StatementKind::Expression;
     Cursor        saved{ save_cursor() };
     StatementKind kind{ StatementKind::Expression };
-    next_token();
-    if ( m_token == Token::OpenPar ) {
-      // name '(' [ id { ',' id } ] ')' '='
+    try {
       next_token();
-      bool ok{ true };
-      if ( m_token == Token::Variable ) {
-        for ( ;; ) {
-          next_token();
-          if ( m_token != Token::Comma ) break;
-          next_token();
-          if ( m_token != Token::Variable ) {
-            ok = false;
-            break;
+      if ( m_token == Token::OpenPar ) {
+        // name '(' [ id { ',' id } ] ')' '='
+        next_token();
+        bool ok{ true };
+        if ( m_token == Token::Variable ) {
+          for ( ;; ) {
+            next_token();
+            if ( m_token != Token::Comma ) break;
+            next_token();
+            if ( m_token != Token::Variable ) {
+              ok = false;
+              break;
+            }
           }
         }
-      }
-      if ( ok && m_token == Token::ClosePar ) {
-        next_token();
-        if ( m_token == Token::Assign ) kind = StatementKind::Definition;
-      }
-    } else {
-      // name { '[' ... ']' } '='
-      bool balanced{ true };
-      while ( balanced && m_token == Token::OpenBracket ) {
-        int depth{ 0 };
-        do {
-          if ( m_token == Token::OpenBracket ) ++depth;
-          else if ( m_token == Token::CloseBracket ) --depth;
-          else if ( m_token == Token::EndOfExpression || m_token == Token::EndOfString ) {
-            balanced = false;
-            break;
-          }
+        if ( ok && m_token == Token::ClosePar ) {
           next_token();
-        } while ( depth > 0 );
+          if ( m_token == Token::Assign ) kind = StatementKind::Definition;
+        }
+      } else {
+        // name { '[' ... ']' } '='
+        bool balanced{ true };
+        while ( balanced && m_token == Token::OpenBracket ) {
+          int depth{ 0 };
+          do {
+            if ( m_token == Token::OpenBracket ) ++depth;
+            else if ( m_token == Token::CloseBracket ) --depth;
+            else if ( m_token == Token::EndOfExpression || m_token == Token::EndOfString ) {
+              balanced = false;
+              break;
+            }
+            next_token();
+          } while ( depth > 0 );
+        }
+        if ( balanced && m_token == Token::Assign ) kind = StatementKind::Assignment;
       }
-      if ( balanced && m_token == Token::Assign ) kind = StatementKind::Assignment;
+    } catch ( Error const & ) {
+      // e.g. an invalid number after the first syntax error: the parser reports
+      // the error it meets first
+      kind = StatementKind::Expression;
     }
     restore_cursor( std::move( saved ) );
     return kind;
@@ -1772,8 +1806,9 @@ namespace calc {
       Calculator & c;
       std::string  input;
       Cursor       cursor;
+      bool         pushed{ false };
       ~Restore() {
-        c.m_frames.pop_back();
+        if ( pushed ) c.m_frames.pop_back();
         c.m_input = std::move( input );
         c.restore_cursor( std::move( cursor ) );
       }
@@ -1782,8 +1817,9 @@ namespace calc {
       DepthGuard const guard{ *this };
       Frame            frame;
       for ( std::size_t i{ 0 }; i < uf.params.size(); ++i ) frame.emplace_back( uf.params[i], args[i] );
+      Restore restore{ *this, m_input, save_cursor() };
       m_frames.push_back( std::move( frame ) );
-      Restore const restore{ *this, m_input, save_cursor() };
+      restore.pushed = true;
       m_input = uf.body;
       m_pos = m_token_start = m_prev_end = 0;
       next_token();

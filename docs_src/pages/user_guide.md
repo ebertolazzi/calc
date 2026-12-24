@@ -270,7 +270,10 @@ call is resolved by the number of arguments (this is how `max(a,b)` and
 `ErrorCode::WrongArgumentCount`.
 
 Defining a function with the name of an existing one replaces it; `init()`
-restores the predefined ones (user functions with other names are kept).
+restores the predefined ones, removing language functions with the same name
+and number of arguments (other user functions are kept). An exception thrown
+by a registered function is reported at the position of the call; a
+`calc::Error` (from `require()`, for instance) keeps its code.
 `exist_unary_fun`, `exist_binary_fun`, `exist_nary_fun`, `exist_user_fun`,
 `exist_function` and the maps `unary_functions()`, `binary_functions()`,
 `nary_functions()`, `user_functions()` inspect the registered functions.
@@ -439,10 +442,13 @@ or named `pi` or `e` after `make_variable` (they are constants in a new
 calculator) is written as a comment. Bodies written on several lines with `\`
 are saved on one line.
 
-For a number type other than `float`, `double`, `long double`, numbers are
-written with `operator<<` at `std::numeric_limits<T>::max_digits10` digits
-when `numeric_limits` is specialized for the type; read back with
-`operator>>`, the value is exact if the type's stream operators round-trip.
+Every number is written with the shortest text found that reads back to the
+same value: `std::to_chars` for the standard floating types (checked, since
+some libraries format `long double` through `double`), otherwise `operator<<`
+starting at `std::numeric_limits<T>::max_digits10` digits (6 when
+`numeric_limits` is not specialized) and adding digits until `operator>>`
+gives the value back. The same text names indexed variables, so distinct
+indices give distinct names for any number type.
 On standard libraries without floating point `std::from_chars` (libc++ before
 LLVM 20), literals are read with `operator>>`, which may reject subnormal
 values such as `5e-324`.

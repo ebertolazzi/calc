@@ -54,6 +54,13 @@ C++20 rewrite. See the migration notes (`docs_src/pages/migration.md`) for detai
 - Locale dependent number parsing; reduced precision of `pi`, `e` for `long double`.
 - `get()` with an undefined index threw an internal enum.
 - `parse_file()` on a directory reported success with no content; now an error, also for `include`.
+- `init()` did not restore a predefined function hidden by a language function.
+- For number types without `numeric_limits`, indices and `save()` used 6 digits
+  (distinct indices could share a name); the text is now checked to read back.
+- `save()` wrote non-finite values of non-standard number types as assignments.
+- A `calc::Error` thrown by a registered function was reported at position 0.
+- A copy of a calculator made during its own evaluation could not be used.
+- A lexical error after the first syntax error could be reported in its place.
 - `atan2` documented with swapped arguments; README examples that did not compile.
 
 ## 5.1 — 2009

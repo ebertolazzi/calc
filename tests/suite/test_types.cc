@@ -162,9 +162,21 @@ TEST( types, user_type_without_fmod_and_limits ) {
   CHECK( c.eval( "2 + 3" ) == Bare( 5 ) );
   CHECK_CODE( c, "7 % 3", ErrorCode::BadPosition );
   CHECK_EQ( c.error_message(), std::string( "unexpected token '%': '%' needs fmod for this number type" ) );
-  // without numeric_limits the stream default precision (6 digits) is used
-  c.parse( "a = 1/3" );
+  // without numeric_limits the precision is raised until the text reads back
+  c.parse( "a = 1/3; i = 1.0000001; K[i] = 1; j = 1.0000002; K[j] = 2" );
+  CHECK( c.eval( "K[i]" ) == Bare( 1 ) && c.eval( "K[j]" ) == Bare( 2 ) ); // distinct indices
+  CHECK( !c.exist( "K1" ) );
   std::ostringstream os;
   c.save( os );
-  CHECK( os.str().find( "a = 0.333333\n" ) != std::string::npos );
+  calc::Calculator<Bare> r;
+  std::istringstream     in( os.str() );
+  CHECK_EQ( r.parse_stream( in ), std::size_t( 0 ) );
+  CHECK( *r.get( "a" ) == Bare( 1.0 / 3.0 ) );
+  CHECK( *r.get( "i" ) == Bare( 1.0000001 ) );
+  // non-finite values are written as comments for every number type
+  c.parse( "big = 1e308 * 10; bad = sqrt(-1)" );
+  std::ostringstream os2;
+  c.save( os2 );
+  CHECK( os2.str().find( "# not readable: big = inf\n" ) != std::string::npos );
+  CHECK( os2.str().find( "# not readable: bad = nan\n" ) != std::string::npos );
 }
